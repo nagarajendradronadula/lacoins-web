@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ivory: #F8F7F4;
+  --color-sand: #EFECE6;
+  --color-paper: #FFFFFF;
+  --color-forest: #0E2925;
+  --color-forest-mid: #163B35;
+  --color-sage: #EAF2EF;
+  --color-gold: #C88A2B;
+  --color-gold-soft: #F7EFE0;
+  --color-ink: #182026;
+  --color-slate-muted: #52606D;
+  --color-border-warm: #E2DDD5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  #root {
+    width: 100%;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+.bg-grid-editorial {
+  background-image:
+    linear-gradient(to right, rgba(14, 41, 37, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 41, 37, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-radial-ivory {
+  background: radial-gradient(circle at 85% 12%, rgba(200, 138, 43, 0.11), transparent 45%),
+              radial-gradient(circle at 10% 72%, rgba(14, 41, 37, 0.06), transparent 45%);
+}
+
+@keyframes lacoins-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: lacoins-marquee 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes lacoins-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-in {
+  animation: lacoins-fade-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-in-delayed {
+  animation: lacoins-fade-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+@keyframes lacoins-float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes lacoins-float-reverse {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+@keyframes lacoins-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lacoins-dash-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.animate-float-slow {
+  animation: lacoins-float-slow 6s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: lacoins-float-reverse 7s ease-in-out infinite;
+}
+
+.animate-orbit-spin {
+  animation: lacoins-orbit-spin 42s linear infinite;
+}
+
+.animate-dash-flow {
+  animation: lacoins-dash-flow 3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-hero-in,
+  .animate-hero-in-delayed,
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-orbit-spin,
+  .animate-dash-flow {
+    animation: none;
+  }
+}
