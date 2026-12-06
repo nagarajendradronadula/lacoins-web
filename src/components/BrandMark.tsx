@@ -2,9 +2,13 @@ import React from 'react';
 
 interface BrandMarkProps {
   inverted?: boolean;
+  showCaption?: boolean;
 }
 
-export const BrandMark: React.FC<BrandMarkProps> = ({ inverted = false }) => {
+export const BrandMark: React.FC<BrandMarkProps> = ({
+  inverted = false,
+  showCaption = true,
+}) => {
   return (
     <div className="inline-flex items-center gap-3 select-none">
       <div
@@ -30,17 +34,19 @@ export const BrandMark: React.FC<BrandMarkProps> = ({ inverted = false }) => {
         >
           Lacoins
         </span>
-        <span
-          className={`mt-1 flex w-full justify-between font-mono text-[6.8px] leading-none font-semibold uppercase tracking-normal whitespace-nowrap ${
-            inverted ? 'text-gold/95' : 'text-slate-muted'
-          }`}
-        >
-          <span>Your</span>
-          <span>Pathway</span>
-          <span>to</span>
-          <span>Global</span>
-          <span>Mobility</span>
-        </span>
+        {showCaption && (
+          <span
+            className={`mt-1 flex w-full justify-between font-mono text-[6.8px] leading-none font-semibold uppercase tracking-normal whitespace-nowrap ${
+              inverted ? 'text-gold/95' : 'text-slate-muted'
+            }`}
+          >
+            <span>Your</span>
+            <span>Pathway</span>
+            <span>to</span>
+            <span>Global</span>
+            <span>Mobility</span>
+          </span>
+        )}
       </div>
     </div>
   );

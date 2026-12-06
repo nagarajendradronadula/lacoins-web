@@ -59,7 +59,7 @@ export const Navbar: React.FC = () => {
       {/* Main Nav */}
       <div className="flex w-full items-center justify-between px-4 py-3.5 sm:px-8 md:px-12 lg:px-16 xl:px-20">
         <Link to="/" aria-label="Lacoins Organization Home" className="focus:outline-none">
-          <BrandMark />
+          <BrandMark showCaption={false} />
         </Link>
 
         {/* Desktop Links */}
